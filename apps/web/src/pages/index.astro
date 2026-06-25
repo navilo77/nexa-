@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Navigation } from '../components/Navigation';
+import { HeroSection } from '../components/HeroSection';
+import { IdentitySection } from '../components/IdentitySection';
+import { ProjectsSection } from '../components/ProjectsSection';
+import { KnowledgeGalaxy } from '../components/KnowledgeGalaxy';
+import { FutureLabSection } from '../components/FutureLabSection';
+import { ContactSection } from '../components/ContactSection';
+import { AIAssistant } from '../components/AIAssistant';
+import { SmoothScroll } from '../components/SmoothScroll';
+---
+
+<Layout title="NEXUS — The Digital Research Station">
+  <SmoothScroll client:load />
+  
+  <!-- Navigation -->
+  <Navigation client:load />
+
+  <!-- Main content -->
+  <main>
+    <HeroSection client:load />
+    <IdentitySection client:load />
+    <ProjectsSection client:load />
+    <KnowledgeGalaxy client:load />
+    <FutureLabSection client:load />
+    <ContactSection client:load />
+  </main>
+
+  <!-- Floating AI Assistant -->
+  <AIAssistant client:load />
+</Layout>

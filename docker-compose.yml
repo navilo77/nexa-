@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  web:
+    build: 
+      context: .
+      dockerfile: infrastructure/docker/web.Dockerfile
+    ports:
+      - "4321:4321"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./apps/web:/app/apps/web
+      - ./packages:/app/packages
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: ../../infrastructure/docker/api.Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=development
+    volumes:
+      - ./apps/api:/app
